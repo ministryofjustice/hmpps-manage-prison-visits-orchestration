@@ -47,12 +47,14 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.vis
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.SessionDateRangeDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.SessionScheduleDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.SessionTimeSlotDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitAttendanceDetailsDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitExternalSystemDetails
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitPreviewDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSchedulerPrisonDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSessionDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSubStatus
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitVisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.application.ApplicationDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.application.ChangeApplicationDto
@@ -310,10 +312,11 @@ abstract class IntegrationTestBase {
     createdTimestamp: LocalDateTime = LocalDateTime.now(),
     modifiedTimestamp: LocalDateTime = LocalDateTime.now(),
     sessionTemplateReference: String? = "ref.ref.ref",
-    visitors: List<VisitorDto>? = null,
+    visitors: List<VisitVisitorDto>? = null,
     contact: ContactDto? = ContactDto("Jane Doe", "01234567890", "email@example.com"),
     firstBookedDate: LocalDateTime? = null,
     visitExternalSystemDetails: VisitExternalSystemDetails? = null,
+    attendanceDetails: VisitAttendanceDetailsDto? = null,
   ): VisitDto = VisitDto(
     applicationReference = applicationReference,
     sessionTemplateReference = sessionTemplateReference,
@@ -334,6 +337,7 @@ abstract class IntegrationTestBase {
     visitContact = contact,
     firstBookedDateTime = firstBookedDate,
     visitExternalSystemDetails = visitExternalSystemDetails,
+    attendanceDetails = attendanceDetails,
   )
 
   final fun createVisitPreviewDto(
@@ -352,7 +356,7 @@ abstract class IntegrationTestBase {
     createdTimestamp: LocalDateTime = LocalDateTime.now(),
     modifiedTimestamp: LocalDateTime = LocalDateTime.now(),
     sessionTemplateReference: String? = "ref.ref.ref",
-    visitors: List<VisitorDto>? = null,
+    visitors: List<VisitVisitorDto>? = null,
     contact: ContactDto? = ContactDto("Jane Doe", "01234567890", "email@example.com"),
     firstBookedDate: LocalDateTime? = null,
     visitExternalSystemDetails: VisitExternalSystemDetails? = null,
@@ -726,7 +730,7 @@ abstract class IntegrationTestBase {
   final fun createVisitorDto(
     contact: PrisonerContactDto,
     visitContact: Boolean = false,
-  ): VisitorDto = VisitorDto(
+  ): VisitVisitorDto = VisitVisitorDto(
     nomisPersonId = contact.personId!!,
     visitContact = visitContact,
   )
@@ -734,7 +738,7 @@ abstract class IntegrationTestBase {
   final fun createVisitorDto(
     contact: ContactWithOptionalPrisonerRelationshipDto,
     visitContact: Boolean = false,
-  ): VisitorDto = VisitorDto(
+  ): VisitVisitorDto = VisitVisitorDto(
     nomisPersonId = contact.contactId,
     visitContact = visitContact,
   )

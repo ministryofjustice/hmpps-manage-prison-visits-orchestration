@@ -10,11 +10,15 @@ import org.springframework.test.web.reactive.server.WebTestClient
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.contact.registry.PrisonerContactDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.orchestration.OrchestrationVisitDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.prisoner.search.PrisonerDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitAttendanceDetailsDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSubStatus.NOT_CONDUCTED
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.VisitStatus.COMPLETED
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integration.IntegrationTestBase
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integration.TestObjectMapper
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 
 @DisplayName("Get public past booked visits by booker reference")
 class PublicPastVisitsByBookerReferenceTest : IntegrationTestBase() {
@@ -54,22 +58,29 @@ class PublicPastVisitsByBookerReferenceTest : IntegrationTestBase() {
   }
 
   @Test
-  fun `when past visits for booker exists then get past visits returns content`() {
-    // Given
-    val visitsList = mutableListOf(visitDto, visitDto2)
-    visitSchedulerMockServer.stubPublicPastVisitsByBookerReference(prisonerId, visitsList)
+  fun `past visits include completed status without exposing attendance fields`() {
+    val completed = createVisitDto(
+      prisonerId = prisonerId,
+      reference = "completed-visit",
+      visitStatus = COMPLETED,
+      visitSubStatus = NOT_CONDUCTED,
+      startTimestamp = LocalDate.now().minusDays(1).atTime(13, 0),
+      visitors = listOf(createVisitorDto(contact1).copy(attended = false)),
+      attendanceDetails = VisitAttendanceDetailsDto(actualEndTime = LocalTime.of(13, 30)),
+    )
+    visitSchedulerMockServer.stubPublicPastVisitsByBookerReference(prisonerId, listOf(completed, visitDto2))
     prisonOffenderSearchMockServer.stubGetPrisonerById(prisonerId, prisoner)
     prisonerContactRegistryMockServer.stubGetPrisonerContacts(prisonerId = prisonerId, contactsList = listOf(contact1, contact2, contact3))
 
-    // When
-    val responseSpec = callPublicPastVisits(webTestClient, prisonerId, roleVSIPOrchestrationServiceHttpHeaders)
-
-    // Then
-    val returnResult = responseSpec.expectStatus().isOk
+    callPublicPastVisits(webTestClient, prisonerId, roleVSIPOrchestrationServiceHttpHeaders)
+      .expectStatus().isOk
       .expectBody()
-
-    val visits = getResults(returnResult)
-    Assertions.assertThat(visits.size).isEqualTo(2)
+      .jsonPath("$[0].reference").isEqualTo(completed.reference)
+      .jsonPath("$[0].visitStatus").isEqualTo("COMPLETED")
+      .jsonPath("$[0].visitSubStatus").isEqualTo("NOT_CONDUCTED")
+      .jsonPath("$[0].attendanceDetails").doesNotHaveJsonPath()
+      .jsonPath("$[0].visitors[0].attended").doesNotHaveJsonPath()
+      .jsonPath("$[1].reference").isEqualTo(visitDto2.reference)
   }
 
   @Test

@@ -76,7 +76,7 @@ class PrisonerProfileService(
     prisonerId = prisonerId,
     visitStartDate = startDate,
     visitEndDate = endDate,
-    visitStatusList = listOf("BOOKED", "CANCELLED"),
+    visitStatusList = listOf("BOOKED", "CANCELLED", "COMPLETED"),
     page = PAGE_NUMBER,
     size = MAX_VISIT_RECORDS,
   )

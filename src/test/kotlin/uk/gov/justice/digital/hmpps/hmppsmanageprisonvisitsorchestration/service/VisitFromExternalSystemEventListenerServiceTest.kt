@@ -31,7 +31,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.vis
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitExternalSystemDetails
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitNoteDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSubStatus
-import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitVisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorSupportDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.ApplicationMethodType
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.UserType
@@ -72,7 +72,7 @@ internal class VisitFromExternalSystemEventListenerServiceTest {
     ),
     createdTimestamp = LocalDateTime.now(),
     modifiedTimestamp = LocalDateTime.now(),
-    visitors = listOf(VisitorDto(nomisPersonId = 1234L, visitContact = true)),
+    visitors = listOf(VisitVisitorDto(nomisPersonId = 1234L, visitContact = true)),
     visitorSupport = VisitorSupportDto(description = "Visual impairement"),
     applicationReference = "abc-123-acd",
     sessionTemplateReference = "abc-123-acd",

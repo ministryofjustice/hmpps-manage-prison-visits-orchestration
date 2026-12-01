@@ -21,7 +21,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.pri
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.SessionScheduleWithDateExclusionsDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.StaffUsernameDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitDto
-import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitVisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.VisitStatus
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.passes.VisitPassDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.passes.VisitPassVisitorDto
@@ -430,11 +430,11 @@ class GetVisitPassTest : IntegrationTestBase() {
       .exchange()
   }
 
-  private fun createVisitors(visitorId: List<Long>): List<VisitorDto> = visitorId.map { createVisitor(it) }
+  private fun createVisitors(visitorId: List<Long>): List<VisitVisitorDto> = visitorId.map { createVisitor(it) }
 
   private fun createVisitor(
     visitorId: Long,
-  ): VisitorDto = VisitorDto(visitorId, false)
+  ): VisitVisitorDto = VisitVisitorDto(visitorId, false)
 
   private fun getResult(returnResult: WebTestClient.BodyContentSpec): VisitPassDto = TestObjectMapper.mapper.readValue(returnResult.returnResult().responseBody, VisitPassDto::class.java)
 
