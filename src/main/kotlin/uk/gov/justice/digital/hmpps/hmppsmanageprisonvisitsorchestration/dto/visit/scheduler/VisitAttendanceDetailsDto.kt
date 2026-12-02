@@ -11,6 +11,8 @@ data class VisitAttendanceDetailsDto(
   val actualStartTime: LocalTime? = null,
   @param:Schema(description = "Actual local end time", type = "string", example = "14:30:00")
   val actualEndTime: LocalTime? = null,
+  @param:Schema(description = "Whether a visiting-order refund was requested; null if not recorded")
+  val voRefund: Boolean? = null,
 )
 
 @Schema(description = "Search details for a visit")
