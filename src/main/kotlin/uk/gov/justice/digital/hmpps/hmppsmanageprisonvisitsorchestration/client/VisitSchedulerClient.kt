@@ -272,11 +272,11 @@ class VisitSchedulerClient(
     .bodyToMono<VisitDto>().block(apiTimeout)
 
   fun recordVisitAttendance(reference: String, attendance: RecordVisitAttendanceDto): VisitDto? = webClient.put()
-      .uri("/visits/{reference}/complete", reference)
-      .bodyValue(attendance)
-      .accept(MediaType.APPLICATION_JSON)
-      .retrieve()
-      .bodyToMono<VisitDto>().block(apiTimeout)
+    .uri("/visits/{reference}/complete", reference)
+    .bodyValue(attendance)
+    .accept(MediaType.APPLICATION_JSON)
+    .retrieve()
+    .bodyToMono<VisitDto>().block(apiTimeout)
 
   fun cancelVisitFromExternalSystem(requestDto: CancelVisitFromExternalSystemDto): VisitDto? = webClient.put()
     .uri("/visits/external-system/${requestDto.visitReference}/cancel")

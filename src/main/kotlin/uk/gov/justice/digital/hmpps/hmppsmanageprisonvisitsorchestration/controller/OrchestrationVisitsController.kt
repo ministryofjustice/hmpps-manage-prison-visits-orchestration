@@ -405,7 +405,8 @@ class OrchestrationVisitsController(
   @PutMapping("$ORCHESTRATION_VISIT_CONTROLLER_PATH/{reference}/complete")
   @Operation(
     summary = "Record visit attendance",
-    description = "Complete an approved booking after its scheduled end time or replace attendance for a completed visit. Omitted optional details are cleared.",
+    description = "Visit attendance can only be recorded after the scheduled visit has begun. " +
+      "Complete an approved booking or replace attendance for a completed visit. Omitted optional details are cleared.",
     responses = [
       ApiResponse(responseCode = "200", description = "Attendance recorded"),
       ApiResponse(
