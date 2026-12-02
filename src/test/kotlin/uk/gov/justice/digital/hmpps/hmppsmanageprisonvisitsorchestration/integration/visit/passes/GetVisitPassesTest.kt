@@ -21,7 +21,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.con
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.prisoner.search.PrisonerDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.SessionScheduleWithDateExclusionsDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitDto
-import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitVisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.VisitStatus
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.passes.VisitPassDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.passes.VisitPassRequestDto
@@ -556,11 +556,11 @@ class GetVisitPassesTest : IntegrationTestBase() {
     address = addressDto,
   )
 
-  private fun createVisitors(visitorId: List<Long>): List<VisitorDto> = visitorId.map { createVisitor(it) }
+  private fun createVisitors(visitorId: List<Long>): List<VisitVisitorDto> = visitorId.map { createVisitor(it) }
 
   private fun createVisitor(
     visitorId: Long,
-  ): VisitorDto = VisitorDto(visitorId, Random.nextBoolean())
+  ): VisitVisitorDto = VisitVisitorDto(visitorId, Random.nextBoolean())
 
   private fun getRandomDate(): LocalDate {
     val date = (1..28).random()

@@ -8,7 +8,7 @@ import org.springframework.test.web.reactive.server.WebTestClient
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.prisoner.search.PrisonerDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitPreviewDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitSubStatus
-import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitorDto
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.VisitVisitorDto
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.VisitRestriction
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integration.IntegrationTestBase
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integration.TestObjectMapper
@@ -46,7 +46,7 @@ class VisitsBySessionTemplateTest : IntegrationTestBase() {
     // Given
     val sessionTemplateReference = "session-1"
     val sessionDate = LocalDate.now()
-    val visit1Visitors = listOf(VisitorDto(nomisPersonId = 1, visitContact = false), VisitorDto(nomisPersonId = 2, visitContact = false), VisitorDto(nomisPersonId = 3, visitContact = true))
+    val visit1Visitors = listOf(VisitVisitorDto(nomisPersonId = 1, visitContact = false), VisitVisitorDto(nomisPersonId = 2, visitContact = false), VisitVisitorDto(nomisPersonId = 3, visitContact = true))
     val visitDto = createVisitPreviewDto(reference = "ss-bb", prisonerId = prisonerId1, sessionTemplateReference = sessionTemplateReference, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), visitors = visit1Visitors, firstBookedDate = LocalDate.now().atTime(11, 0))
     val visitDto2 = createVisitPreviewDto(reference = "xx-bb", prisonerId = prisonerId2, sessionTemplateReference = sessionTemplateReference, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), firstBookedDate = LocalDate.now().atTime(12, 0))
     val visitDto3 = createVisitPreviewDto(reference = "yy-cc", prisonerId = prisonerId2, sessionTemplateReference = sessionTemplateReference, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), firstBookedDate = LocalDate.now().atTime(13, 0), visitSubStatus = VisitSubStatus.REQUESTED)
@@ -82,7 +82,7 @@ class VisitsBySessionTemplateTest : IntegrationTestBase() {
     // Given
     val sessionTemplateReference = "session-1"
     val sessionDate = LocalDate.now()
-    val visit1Visitors = listOf(VisitorDto(nomisPersonId = 1, visitContact = false), VisitorDto(nomisPersonId = 2, visitContact = false), VisitorDto(nomisPersonId = 3, visitContact = true))
+    val visit1Visitors = listOf(VisitVisitorDto(nomisPersonId = 1, visitContact = false), VisitVisitorDto(nomisPersonId = 2, visitContact = false), VisitVisitorDto(nomisPersonId = 3, visitContact = true))
     val visitDto = createVisitPreviewDto(reference = "ss-bb", prisonerId = prisonerId1, sessionTemplateReference = null, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), visitors = visit1Visitors)
     val visitDto2 = createVisitPreviewDto(reference = "xx-bb", prisonerId = prisonerId2, sessionTemplateReference = null, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0))
     val visitStatus = "BOOKED"
@@ -134,10 +134,10 @@ class VisitsBySessionTemplateTest : IntegrationTestBase() {
     // Given
     val sessionTemplateReference = "session-1"
     val sessionDate = LocalDate.now()
-    val visit1Visitors = listOf(VisitorDto(nomisPersonId = 1, visitContact = false), VisitorDto(nomisPersonId = 2, visitContact = false), VisitorDto(nomisPersonId = 3, visitContact = true))
+    val visit1Visitors = listOf(VisitVisitorDto(nomisPersonId = 1, visitContact = false), VisitVisitorDto(nomisPersonId = 2, visitContact = false), VisitVisitorDto(nomisPersonId = 3, visitContact = true))
     val visitDto = createVisitPreviewDto(reference = "ss-bb", prisonerId = prisonerId1, sessionTemplateReference = sessionTemplateReference, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), visitors = visit1Visitors)
 
-    val visit2Visitors = listOf(VisitorDto(nomisPersonId = 11, visitContact = false), VisitorDto(nomisPersonId = 12, visitContact = false))
+    val visit2Visitors = listOf(VisitVisitorDto(nomisPersonId = 11, visitContact = false), VisitVisitorDto(nomisPersonId = 12, visitContact = false))
     val visitDto2 = createVisitPreviewDto(reference = "xx-bb", prisonerId = prisonerId2, sessionTemplateReference = sessionTemplateReference, startTimestamp = sessionDate.atTime(10, 0), endTimestamp = sessionDate.atTime(11, 0), visitors = visit2Visitors)
     val visitStatus = "BOOKED"
     val visitRestriction = VisitRestriction.OPEN

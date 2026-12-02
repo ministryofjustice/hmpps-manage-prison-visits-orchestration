@@ -54,7 +54,7 @@ class OrchestrationVisitsController(
   @GetMapping("$ORCHESTRATION_VISIT_CONTROLLER_PATH/{reference}")
   @Operation(
     summary = "Get a visit",
-    description = "Retrieve a BOOKED or CANCELLED visit by visit reference",
+    description = "Retrieve a BOOKED, CANCELLED or COMPLETED visit by visit reference",
     responses = [
       ApiResponse(
         responseCode = "200",
