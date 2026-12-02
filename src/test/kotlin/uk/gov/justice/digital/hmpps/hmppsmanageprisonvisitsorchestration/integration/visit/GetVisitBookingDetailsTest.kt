@@ -41,6 +41,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.vis
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditAttributeTypes
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditType.BOOKED_VISIT
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditType.CANCELLED_VISIT
+import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditType.COMPLETED_VISIT
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditType.PRISONER_RESTRICTION_CHANGE_EVENT
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.EventAuditType.UPDATED_VISIT
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.dto.visit.scheduler.enums.NotificationEventAttributeType
@@ -193,8 +194,13 @@ class GetVisitBookingDetailsTest : IntegrationTestBase() {
       contactsList = listOf(visitor2, visitor1),
       withRestrictions = false,
     )
-    visitSchedulerMockServer.stubGetVisitHistory(visit.reference, listOf(eventAudit1))
+    val completionAudit = eventAudit3.copy(type = COMPLETED_VISIT, applicationMethodType = NOT_APPLICABLE)
+    visitSchedulerMockServer.stubGetVisitHistory(visit.reference, listOf(completionAudit))
     visitSchedulerMockServer.stubGetVisitNotificationEvents(visit.reference, emptyList())
+    manageUsersApiMockServer.stubGetMultipleUserDetails(
+      listOf("test-user"),
+      userDetails = mapOf("test-user" to UserExtendedDetailsDto("test-user", "Test", "User")),
+    )
 
     callGetVisitFullDetailsByReference(webTestClient, visit.reference, roleVSIPOrchestrationServiceHttpHeaders)
       .expectStatus().isOk
@@ -210,6 +216,9 @@ class GetVisitBookingDetailsTest : IntegrationTestBase() {
       .jsonPath("$.visitors[0].personId").isEqualTo(visitor1.contactId)
       .jsonPath("$.visitors[0].attended").isEqualTo(false)
       .jsonPath("$.visitors[1].attended").doesNotHaveJsonPath()
+      .jsonPath("$.events[0].type").isEqualTo("COMPLETED_VISIT")
+      .jsonPath("$.events[0].userType").isEqualTo("STAFF")
+      .jsonPath("$.events[0].actionedByFullName").isEqualTo("Test User")
   }
 
   @Test
