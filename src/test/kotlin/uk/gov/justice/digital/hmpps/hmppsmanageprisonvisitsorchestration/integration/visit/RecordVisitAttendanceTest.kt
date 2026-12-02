@@ -30,7 +30,7 @@ import java.time.LocalTime
 class RecordVisitAttendanceTest : IntegrationTestBase() {
   private val reference = "aa-bb-cc-dd"
   private val endpoint = "/visits/$reference/complete"
-  private val minimalRequest = """{"visitSubStatus":"CONDUCTED","outcomeStatus":"COMPLETED_NORMALLY"}"""
+  private val minimalRequest = """{"visitSubStatus":"CONDUCTED","outcomeStatus":"COMPLETED_NORMALLY","actionedBy":"STAFF_USER"}"""
 
   @BeforeEach
   fun resetSchedulerRequests() {
@@ -38,7 +38,7 @@ class RecordVisitAttendanceTest : IntegrationTestBase() {
   }
 
   @Test
-  fun `forwards conducted attendance and returns the completed visit`() {
+  fun `forwards conducted attendance with the staff username and returns the completed visit`() {
     val request = """
       {
         "visitSubStatus": "CONDUCTED",
@@ -46,7 +46,8 @@ class RecordVisitAttendanceTest : IntegrationTestBase() {
         "visitors": [{"nomisPersonId": 123, "attended": false}],
         "search": {"subject": "PRISONER", "type": "RUBDOWN_LEVEL_A"},
         "actualStartTime": "13:05:01",
-        "actualEndTime": "13:55:02"
+        "actualEndTime": "13:55:02",
+        "actionedBy": "STAFF_USER"
       }
     """.trimIndent()
     val visit = createVisitDto(
@@ -80,7 +81,7 @@ class RecordVisitAttendanceTest : IntegrationTestBase() {
   @ParameterizedTest
   @ValueSource(booleans = [true, false])
   fun `forwards and returns an explicit refund decision for a not conducted visit`(voRefund: Boolean) {
-    val request = """{"visitSubStatus":"NOT_CONDUCTED","outcomeStatus":"VISITOR_DID_NOT_ARRIVE","voRefund":$voRefund}"""
+    val request = """{"visitSubStatus":"NOT_CONDUCTED","outcomeStatus":"VISITOR_DID_NOT_ARRIVE","actionedBy":"STAFF_USER","voRefund":$voRefund}"""
     val visit = createVisitDto(
       reference = reference,
       visitStatus = COMPLETED,
@@ -112,7 +113,21 @@ class RecordVisitAttendanceTest : IntegrationTestBase() {
 
   @Test
   fun `rejects missing outcome without calling scheduler`() {
-    recordAttendance("""{"visitSubStatus":"CONDUCTED"}""").expectStatus().isBadRequest
+    recordAttendance("""{"visitSubStatus":"CONDUCTED","actionedBy":"STAFF_USER"}""").expectStatus().isBadRequest
+
+    visitSchedulerMockServer.verify(0, putRequestedFor(urlEqualTo(endpoint)))
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+    strings = [
+      """{"visitSubStatus":"CONDUCTED","outcomeStatus":"COMPLETED_NORMALLY"}""",
+      """{"visitSubStatus":"CONDUCTED","outcomeStatus":"COMPLETED_NORMALLY","actionedBy":null}""",
+      """{"visitSubStatus":"CONDUCTED","outcomeStatus":"COMPLETED_NORMALLY","actionedBy":" "}""",
+    ],
+  )
+  fun `rejects missing null or blank staff username without calling scheduler`(request: String) {
+    recordAttendance(request).expectStatus().isBadRequest
 
     visitSchedulerMockServer.verify(0, putRequestedFor(urlEqualTo(endpoint)))
   }
