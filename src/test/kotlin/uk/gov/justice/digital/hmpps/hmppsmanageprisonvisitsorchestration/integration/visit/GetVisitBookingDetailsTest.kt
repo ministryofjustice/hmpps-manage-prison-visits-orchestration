@@ -56,7 +56,6 @@ import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integra
 import uk.gov.justice.digital.hmpps.hmppsmanageprisonvisitsorchestration.integration.TestObjectMapper
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
 
 @DisplayName("Test for $GET_VISIT_FULL_DETAILS_BY_VISIT_REFERENCE")
 class GetVisitBookingDetailsTest : IntegrationTestBase() {
@@ -182,7 +181,7 @@ class GetVisitBookingDetailsTest : IntegrationTestBase() {
       visitors = listOf(createVisitorDto(visitor1, true).copy(attended = false), createVisitorDto(visitor2, false)),
       attendanceDetails = VisitAttendanceDetailsDto(
         search = VisitSearchDto(VISITORS),
-        actualEndTime = LocalTime.of(13, 30, 2),
+        voRefund = false,
       ),
     )
     visitSchedulerMockServer.stubGetVisit(visit.reference, visit)
@@ -206,7 +205,8 @@ class GetVisitBookingDetailsTest : IntegrationTestBase() {
       .jsonPath("$.attendanceDetails.search.subject").isEqualTo("VISITORS")
       .jsonPath("$.attendanceDetails.search.type").doesNotHaveJsonPath()
       .jsonPath("$.attendanceDetails.actualStartTime").doesNotHaveJsonPath()
-      .jsonPath("$.attendanceDetails.actualEndTime").isEqualTo("13:30:02")
+      .jsonPath("$.attendanceDetails.actualEndTime").doesNotHaveJsonPath()
+      .jsonPath("$.attendanceDetails.voRefund").isEqualTo(false)
       .jsonPath("$.visitors[0].personId").isEqualTo(visitor1.contactId)
       .jsonPath("$.visitors[0].attended").isEqualTo(false)
       .jsonPath("$.visitors[1].attended").doesNotHaveJsonPath()
